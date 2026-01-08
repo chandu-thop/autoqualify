@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Login | AutoQualify</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<style>
+* { box-sizing: border-box; font-family: "Segoe UI", system-ui; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  background:
+    linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.6)),
+    url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1920&q=80");
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  width: 380px;
+  padding: 40px;
+  background: rgba(18,18,28,.85);
+  backdrop-filter: blur(18px);
+  border-radius: 18px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.6);
+  color: #fff;
+}
+
+h1 {
+  margin: 0 0 6px;
+  font-weight: 600;
+}
+
+p {
+  margin-bottom: 28px;
+  opacity: .75;
+}
+
+.field {
+  position: relative;
+  margin-bottom: 22px;
+}
+
+.field input {
+  width: 100%;
+  padding: 14px 12px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 10px;
+  color: #fff;
+  outline: none;
+}
+
+.field label {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  color: #aaa;
+  pointer-events: none;
+  transition: .2s;
+}
+
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label {
+  top: -8px;
+  background: rgba(18,18,28,.9);
+  padding: 0 6px;
+  font-size: 11px;
+  color: #7b5cff;
+}
+
+input.error {
+  border-color: #ff5c5c;
+}
+
+.error-text {
+  font-size: 12px;
+  color: #ff5c5c;
+  margin-top: 6px;
+  min-height: 14px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg,#7b5cff,#5a3cff);
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform .15s, box-shadow .15s;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 30px rgba(123,92,255,.45);
+}
+
+.link {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.link a {
+  color: #7b5cff;
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+  <h1>Welcome Back</h1>
+  <p>Login to continue</p>
+
+  <form id="loginForm">
+    <div class="field">
+      <input name="email" placeholder=" " />
+      <label>Email</label>
+      <div class="error-text"></div>
+    </div>
+
+    <div class="field">
+      <input type="password" name="password" placeholder=" " />
+      <label>Password</label>
+      <div class="error-text"></div>
+    </div>
+
+    <button type="submit">Login</button>
+  </form>
+
+  <div class="link">
+    Don’t have an account? <a href="/src/signup.html">Signup</a>
+  </div>
+</div>
+
+<script src="/src/auth.js"></script>
+</body>
+</html>
+

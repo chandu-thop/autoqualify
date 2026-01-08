@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import svgPaths from "./svg-9k8vx17m35";
 import clsx from "clsx";
 import imgRectangle10 from "figma:asset/2cd52caad1908f9841de51b1a42a868a08ba5f4a.png";
@@ -112,14 +113,34 @@ function Helper({ additionalClassNames = "" }: HelperProps) {
   );
 }
 
+
 function Group3() {
+  const handleLogout = () => {
+    localStorage.removeItem("auth");
+    window.location.replace("/src/login.html");
+  };
+
   return (
-    <div className="absolute contents left-[1295px] top-[30px]">
-      <div className="absolute bg-[#df0016] h-[54px] left-[1295px] rounded-[40px] top-[30px] w-[130px]" />
-      <p className="absolute font-['Poppins:Bold',sans-serif] leading-[normal] left-[1328px] not-italic text-[24px] text-nowrap text-white top-[39px]">Login</p>
-    </div>
+    <button
+      onClick={handleLogout}
+      className="absolute left-[1295px] top-[30px] bg-[#df0016] h-[54px] w-[130px] rounded-[40px] cursor-pointer flex items-center justify-center"
+    >
+      <span className="font-['Poppins:Bold',sans-serif] text-[24px] text-white">
+        Logout
+      </span>
+    </button>
   );
 }
+
+
+
+
+
+
+
+
+
+
 
 function Group() {
   return (
@@ -348,7 +369,15 @@ function Group6() {
 }
 
 export default function Desktop() {
+   useEffect(() => {
+    const auth = localStorage.getItem("auth");
+
+    if (auth !== "true") {
+      window.location.replace("/login.html");
+    }
+  }, []);
   return (
+   
     <div className="bg-[#191919] relative size-full" data-name="Desktop - 3">
       <div className="absolute h-[690px] left-0 top-0 w-[1440px]" data-name="image 3">
         <video autoPlay className="absolute max-w-none object-cover size-full" controlsList="nodownload" loop playsInline>

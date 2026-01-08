@@ -1,4 +1,7 @@
-import { useState, useRef } from "react";
+
+
+
+import { useState, useRef } from "react"; 
 import {
   Search,
   ChevronRight,
@@ -241,6 +244,13 @@ const colorMap: Record<string, string> = {
 };
 
 export default function App() {
+  useEffect(() => {
+    const auth = localStorage.getItem("auth");
+
+    if (!auth) {
+      window.location.href = "/login.html"; // plain HTML login
+    }
+  }, []);
   const [income, setIncome] = useState("");
   const [carType, setCarType] = useState("");
   const [carBrand, setCarBrand] = useState("");
@@ -496,9 +506,16 @@ export default function App() {
             </div>
           </div>
 
-          <button className="bg-[#df0016] text-white px-8 py-3 rounded-[40px] hover:bg-[#c00014] transition-colors mt-2">
-            Login
-          </button>
+          <button
+  onClick={() => {
+    localStorage.removeItem("auth");
+    window.location.replace("/src/login.html");
+  }}
+  className="bg-[#df0016] text-white px-8 py-3 rounded-[40px] hover:bg-[#c00014] transition-colors mt-2"
+>
+  Logout
+</button>
+
         </header>
 
         <div className="relative z-10 flex items-center justify-between px-12 mt-12">

@@ -46,17 +46,20 @@ function Desktop4Helper({ text, text1, text2 }: Desktop4HelperProps) {
   );
 }
 
-function Frame({ onClick }: { onClick?: () => void }) {
+function Frame() {
+  const handleBack = () => {
+    window.history.back();
+  };
+
   return (
     <button
-      onClick={onClick}
+      onClick={handleBack}
       className="absolute left-[45px] size-[40px] top-[50px] cursor-pointer bg-transparent border-none hover:opacity-70 transition-opacity"
-      data-name="Frame"
       aria-label="Go back"
     >
       <svg className="block size-full" fill="none" preserveAspectRatio="none" viewBox="0 0 40 40">
-        <g clipPath="url(#clip0_8_224)" id="Frame">
-          <path d={svgPaths.p21412a00} fill="var(--fill-0, white)" id="Vector" />
+        <g clipPath="url(#clip0_8_224)">
+          <path d={svgPaths.p21412a00} fill="white" />
         </g>
         <defs>
           <clipPath id="clip0_8_224">
@@ -67,6 +70,7 @@ function Frame({ onClick }: { onClick?: () => void }) {
     </button>
   );
 }
+
 
 export default function Desktop({ onBack }: { onBack?: () => void }) {
   return (
