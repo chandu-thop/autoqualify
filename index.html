@@ -4,12 +4,16 @@
   <meta charset="UTF-8" />
   <title>AutoQualify</title>
 
-  <!-- AUTH GUARD -->
-  <!-- <script>
-    if (!localStorage.getItem("auth")) {
-      window.location.replace("/src/login.html");
-    }
-  </script> -->
+  <script>
+  const isAuthPage =
+    window.location.pathname.includes("login.html") ||
+    window.location.pathname.includes("signup.html");
+
+  if (!isAuthPage && localStorage.getItem("auth") !== "true") {
+    window.location.replace("/src/login.html");
+  }
+</script>
+
 </head>
 
 <body>
